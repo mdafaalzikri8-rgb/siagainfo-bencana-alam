@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiagaInfo — Aplikasi Web Informasi Bencana Alam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><i class="fa-solid fa-shield-halved"></i> SiagaInfo</div>
+      <ul class="nav-links">
+        <li><a onclick="switchSection('home')"><i class="fa-solid fa-house"></i> Beranda</a></li>
+        <li><a onclick="switchSection('bencana')"><i class="fa-solid fa-triangle-exclamation"></i> Bencana</a></li>
+        <li><a onclick="switchSection('mitigasi')"><i class="fa-solid fa-list-check"></i> Mitigasi</a></li>
+        <li><a onclick="switchSection('kuis')"><i class="fa-solid fa-brain"></i> Kuis</a></li>
+        <li><a onclick="switchSection('galeri')"><i class="fa-solid fa-images"></i> Galeri</a></li>
+        <li><a onclick="switchSection('form')"><i class="fa-solid fa-file-pen"></i> Form</a></li>
+        <li><a onclick="switchSection('sitemap')"><i class="fa-solid fa-sitemap"></i> Peta Situs</a></li>
+        <li><a onclick="switchSection('kontak')"><i class="fa-solid fa-phone-volume"></i> Darurat</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- BERANDA -->
+    <section id="home" class="section active">
+      <div class="card hero">
+        <span class="badge"><i class="fa-solid fa-circle-info"></i> Edukasi & Kesiapsiagaan</span>
+        <h1>Pusat Informasi Bencana Alam</h1>
+        <p>Aplikasi web statis untuk mengenali jenis bencana, panduan mitigasi, galeri edukasi, kuis simulasi, form pelaporan awal, dan peta situs.</p>
+        <div class="actions">
+          <button class="btn" onclick="switchSection('bencana')">Lihat Jenis Bencana <i class="fa-solid fa-arrow-right"></i></button>
+          <button class="btn btn-secondary" onclick="switchSection('form')">Isi Form Laporan</button>
+          <button class="btn btn-secondary" onclick="switchSection('sitemap')">Buka Peta Situs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- JENIS BENCANA -->
+    <section id="bencana" class="section">
+      <div class="card">
+        <h2><i class="fa-solid fa-triangle-exclamation"></i> Jenis Bencana & Ciri Awal</h2>
+        <p>Pilih salah satu kartu untuk melihat ringkasan tindakan cepat.</p>
+        <div id="disasterGrid" class="grid-cards"></div>
+        <div id="disasterDetail" class="detail-box" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- MITIGASI & TAS SIAGA -->
+    <section id="mitigasi" class="section">
+      <div class="card">
+        <h2><i class="fa-solid fa-list-check"></i> Panduan Mitigasi</h2>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="renderMitigasi('sebelum', this)">Sebelum</button>
+          <button class="tab-btn" onclick="renderMitigasi('saat', this)">Saat Kejadian</button>
+          <button class="tab-btn" onclick="renderMitigasi('setelah', this)">Setelah</button>
+        </div>
+        <ul id="mitigasiList" class="checklist"></ul>
+
+        <h3 class="sub-title">Checklist Tas Siaga Darurat</h3>
+        <div id="siagaChecklist" class="checklist"></div>
+      </div>
+    </section>
+
+    <!-- KUIS -->
+    <section id="kuis" class="section">
+      <div class="card">
+        <h2><i class="fa-solid fa-brain"></i> Kuis Kesiapsiagaan Bencana</h2>
+        <div id="quiz-question-box">
+          <p id="soalPertanyaan" class="question-text"></p>
+          <div id="pilihanOpsi" class="options-col"></div>
+        </div>
+        <div id="quiz-result" style="display:none;">
+          <h3>Simulasi Selesai</h3>
+          <p id="hasilSkorKuis" class="score-text"></p>
+          <button class="btn" onclick="mulaiKuis()">Ulangi Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri" class="section">
+      <div class="card">
+        <h2><i class="fa-solid fa-images"></i> Galeri Edukasi & Dokumentasi</h2>
+        <p>Kumpulan foto ilustrasi kondisi rawan bencana dan kesiapsiagaan lingkungan.</p>
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=600&q=80" alt="Genangan banjir di kawasan permukiman" />
+            <figcaption>Genangan Banjir & Drainase</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Lereng perbukitan rawan longsor" />
+            <figcaption>Kawasan Lereng Rawan Longsor</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=600&q=80" alt="Wilayah pesisir laut" />
+            <figcaption>Edukasi Evakuasi Pesisir</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80" alt="Informasi berita dan peringatan dini" />
+            <figcaption>Pemantauan Informasi Resmi</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM PELAPORAN SIMULASI -->
+    <section id="form" class="section">
+      <div class="card">
+        <h2><i class="fa-solid fa-file-pen"></i> Form Laporan Simulasi Bencana</h2>
+        <p>Formulir edukasi untuk mencatat laporan awal kejadian (disimpan lokal di browser / <code>localStorage</code>, bukan kirim ke server resmi).</p>
+
+        <form id="laporanForm" onsubmit="simpanLaporan(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="namaPelapor">Nama Pelapor</label>
+              <input id="namaPelapor" type="text" required placeholder="Contoh: Dafa" />
+            </div>
+            <div class="form-group">
+              <label for="jenisBencanaForm">Jenis Bencana</label>
+              <select id="jenisBencanaForm" required>
+                <option value="Gempa Bumi">Gempa Bumi</option>
+                <option value="Banjir">Banjir</option>
+                <option value="Tanah Longsor">Tanah Longsor</option>
+                <option value="Tsunami">Tsunami</option>
+                <option value="Angin Kencang">Angin Kencang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lokasiKejadian">Lokasi / Wilayah</label>
+            <input id="lokasiKejadian" type="text" required placeholder="Contoh: Kelurahan / Kecamatan / Patokan" />
+          </div>
+
+          <div class="form-group">
+            <label for="deskripsiKejadian">Ringkasan Kondisi & Kebutuhan Awal</label>
+            <textarea id="deskripsiKejadian" rows="3" required placeholder="Jelaskan tinggi genangan, akses jalan, atau kondisi sekitar..."></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn"><i class="fa-solid fa-paper-plane"></i> Simpan Laporan</button>
+            <button type="button" class="btn btn-secondary" onclick="hapusSemuaLaporan()">Hapus Riwayat</button>
+          </div>
+          <p id="formStatus" class="note"></p>
+        </form>
+
+        <h3 class="sub-title">Riwayat Laporan Tersimpan</h3>
+        <div id="daftarLaporan" class="report-list"></div>
+      </div>
+    </section>
+
+    <!-- PETA SITUS (SITEMAP) -->
+    <section id="sitemap" class="section">
+      <div class="card">
+        <h2><i class="fa-solid fa-sitemap"></i> Peta Situs (Sitemap)</h2>
+        <p>Struktur menu aplikasi web <strong>SiagaInfo</strong>. Klik salah satu item untuk langsung membuka bagian tersebut.</p>
+
+        <div class="sitemap-grid">
+          <div class="sitemap-node" onclick="switchSection('home')">
+            <strong>1. Beranda (<code>#home</code>)</strong>
+            <span>Ringkasan aplikasi & tombol cepat.</span>
+          </div>
+          <div class="sitemap-node" onclick="switchSection('bencana')">
+            <strong>2. Bencana (<code>#bencana</code>)</strong>
+            <span>Kartu jenis bencana & langkah awal.</span>
+          </div>
+          <div class="sitemap-node" onclick="switchSection('mitigasi')">
+            <strong>3. Mitigasi (<code>#mitigasi</code>)</strong>
+            <span>Tab sebelum/saat/setelah & tas siaga.</span>
+          </div>
+          <div class="sitemap-node" onclick="switchSection('kuis')">
+            <strong>4. Kuis (<code>#kuis</code>)</strong>
+            <span>Simulasi soal kesiapsiagaan & skor.</span>
+          </div>
+          <div class="sitemap-node" onclick="switchSection('galeri')">
+            <strong>5. Galeri (<code>#galeri</code>)</strong>
+            <span>Koleksi foto edukasi & dokumentasi.</span>
+          </div>
+          <div class="sitemap-node" onclick="switchSection('form')">
+            <strong>6. Form (<code>#form</code>)</strong>
+            <span>Input laporan simulasi & riwayat lokal.</span>
+          </div>
+          <div class="sitemap-node" onclick="switchSection('sitemap')">
+            <strong>7. Peta Situs (<code>#sitemap</code>)</strong>
+            <span>Daftar struktur navigasi seluruh web.</span>
+          </div>
+          <div class="sitemap-node" onclick="switchSection('kontak')">
+            <strong>8. Darurat (<code>#kontak</code>)</strong>
+            <span>Nomor layanan darurat nasional.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK DARURAT -->
+    <section id="kontak" class="section">
+      <div class="card">
+        <h2><i class="fa-solid fa-phone-volume"></i> Kontak Darurat</h2>
+        <div class="emergency-grid">
+          <div class="emergency-item"><strong>Call Center Nasional</strong><span>112</span></div>
+          <div class="emergency-item"><strong>Ambulans / Medis</strong><span>118 / 119</span></div>
+          <div class="emergency-item"><strong>Pemadam Kebakaran</strong><span>113</span></div>
+          <div class="emergency-item"><strong>SAR / Basarnas</strong><span>115</span></div>
+        </div>
+        <p class="note">Catatan: Verifikasi nomor posko BPBD atau aparat setempat sesuai wilayah kejadian.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SiagaInfo — Proyek Tugas Pemrograman Web 1</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
